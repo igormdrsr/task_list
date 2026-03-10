@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Organize sua vida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">
+                TaskFlow
+            </h1>
+
+            <div class="space-x-4">
+                <a href="{% url 'login' %}" 
+                   class="text-gray-600 hover:text-indigo-600 font-medium">
+                   Entrar
+                </a>
+
+                <a href="{% url 'register' %}" 
+                   class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                   Criar conta
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] flex items-center">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                    Organize suas tarefas de forma 
+                    <span class="text-indigo-600">simples e eficiente</span>
+                </h2>
+
+                <p class="text-gray-600 mb-8 text-lg">
+                    Gerencie suas atividades, acompanhe seu progresso e aumente sua produtividade com uma interface limpa e intuitiva.
+                </p>
+
+                <div class="flex space-x-4">
+                    <a href="{% url 'register' %}"
+                       class="bg-indigo-600 text-white px-6 py-3 rounded-xl text-lg font-medium hover:bg-indigo-700 transition shadow-md">
+                       Começar agora
+                    </a>
+
+                    <a href="{% url 'login' %}"
+                       class="border border-indigo-600 text-indigo-600 px-6 py-3 rounded-xl text-lg font-medium hover:bg-indigo-50 transition">
+                       Já tenho conta
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ilustração simples -->
+            <div class="bg-indigo-100 rounded-3xl p-10 shadow-inner">
+                <div class="bg-white rounded-2xl shadow-lg p-6 space-y-4">
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">Estudar Django</span>
+                        <span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full">
+                            Concluído
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">Treino de musculação</span>
+                        <span class="text-sm bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full">
+                            Em progresso
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">Ler 10 páginas</span>
+                        <span class="text-sm bg-gray-200 text-gray-600 px-3 py-1 rounded-full">
+                            Pendente
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="bg-white py-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+
+            <h3 class="text-3xl font-bold mb-12">
+                Por que usar o TaskFlow?
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="p-6 rounded-2xl hover:bg-slate-100 transition select-none">
+                    <div class="text-indigo-600 text-4xl mb-4">📌</div>
+                    <h4 class="font-semibold text-xl mb-2">
+                        Organização clara
+                    </h4>
+                    <p class="text-gray-600">
+                        Visualize todas as suas tarefas de forma estruturada e objetiva.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl hover:bg-slate-100 transition select-none">
+                    <div class="text-indigo-600 text-4xl mb-4">⚡</div>
+                    <h4 class="font-semibold text-xl mb-2">
+                        Simples e rápido
+                    </h4>
+                    <p class="text-gray-600">
+                        Interface minimalista para você focar no que realmente importa.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl hover:bg-slate-100 transition select-none">
+                    <div class="text-indigo-600 text-4xl mb-4">🔒</div>
+                    <h4 class="font-semibold text-xl mb-2">
+                        Seguro
+                    </h4>
+                    <p class="text-gray-600">
+                        Cada usuário tem suas próprias tarefas protegidas.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-6">
+        <div class="max-w-6xl mx-auto px-6 text-center text-gray-500">
+            © 2026 TaskFlow. Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
