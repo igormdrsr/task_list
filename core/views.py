@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from .models import Task, TaskCategory, TaskList
 from .forms import LoginForm, TaskForm, RegisterForm
-from .celery_tasks import notify_create_task
+from .tasks import notify_create_task
 
 
 # Create your views here.
@@ -13,24 +13,25 @@ class HomeView(View):
     def get(self, request):
         return render(request, "home.html")
 
+
 class TaskListView(LoginRequiredMixin, View):
     def get(self, request):
         list_name = request.GET.get("list_name", "")
         task_title = request.GET.get("task_title", "")
 
-        # task_lists = TaskList.objects.filter(user=request.user).prefetch_related("tasks")
-        tasks = Task.objects.filter(task_list__user=request.user).select_related("task_list").prefetch_related("task_categories__category")
-        
+        tasks = (
+            Task.objects.filter(task_list__user=request.user)
+            .select_related("task_list")
+            .prefetch_related("task_categories__category")
+        )
+
         if list_name:
             tasks = tasks.filter(task_list__name__icontains=list_name)
 
         if task_title:
-            # Vai buscar na relação reversa (tasks) todas as tasks que contém, no título, o título digitado na pesquisa.
             tasks = tasks.filter(title__icontains=task_title)
-        # Segunda forma de fazer a consulta das listas de tarefas de um usuário, utilizando do related_name definido no modelo TaskList.
-        # task_lists = request.user.task_lists.prefetch_related("tasks")
 
-        context = {"tasks": tasks}
+        context = {"tasks": tasks, "list_name": list_name, "task_title": task_title}
         return render(request, "task_list.html", context)
 
 
@@ -53,30 +54,31 @@ class CreateTaskView(LoginRequiredMixin, View):
         form = TaskForm(request.POST)
 
         if form.is_valid():
-            # The save(commit=False) method is used to create a Task instance from the form data without saving it to the database immediately. This allows you to modify the instance before saving it.
-            # It create a task object from the form data but does not save it to the database yet. This allows you to set additional fields (like user) before saving the object.
-            task = form.save(commit=False)
-            task.user = request.user
-            task.save()
-            
+            task = form.save()
+
             notify_create_task.delay(task.id)
 
             categories = form.cleaned_data["categories"]
             for category in categories:
                 TaskCategory.objects.create(task=task, category=category)
-            
+
+            selected_list = form.cleaned_data["lists"]
+            if selected_list:
+                task.task_list = selected_list
+                task.save()
+
             return redirect("task_list")
-        
+
         context = {"form": form}
         return render(request, "create_task.html", context)
 
 
 class RemoveTaskView(View):
     def post(self, request, task_id):
-        task = get_object_or_404(Task, id=task_id, user=request.user)
+        task = get_object_or_404(Task.objects.select_related("task_list"), id=task_id, task_list__user=request.user)
         task.delete()
         return redirect("task_list")
-    
+
 
 class UpdateTaskView(LoginRequiredMixin, View):
     def get(self, request, task_id):
