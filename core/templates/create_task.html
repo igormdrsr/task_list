@@ -9,12 +9,12 @@
 <form method="POST" class="space-y-2 p-2">
   {% csrf_token %}
   <div>
-    <label for="title-input" class="text-md font-semibold text-zinc-100">{{ form.title.label }}</label>
+    <label for="{{form.title.id_for_label}}" class="text-md font-semibold text-zinc-100">{{ form.title.label }}</label>
     {{form.title}}
   </div>
 
   <div>
-    <label for="description-input" class="text-md font-semibold text-zinc-100">{{ form.description.label }}</label>
+    <label for="{{form.description.id_for_label}}" class="text-md font-semibold text-zinc-100">{{ form.description.label }}</label>
     {{form.description}}
   </div>
 

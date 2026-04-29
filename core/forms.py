@@ -34,15 +34,13 @@ class TaskForm(forms.ModelForm):
                 attrs={
                     "class": "bg-zinc-800 mt-1 w-full border border-zinc-600 rounded-[.25rem] px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition",
                     "placeholder": "Ex: Comprar ingredientes",
-                    "id": "title-input",
-                }
+                },
             ),
             "description": forms.Textarea(
                 attrs={
                     "class": "mt-1 w-full border border-zinc-600 rounded-[.25rem] bg-zinc-800 px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition",
                     "placeholder": "Descreva a tarefa...",
                     "rows": 3,
-                    "id": "description-input",
                 }
             ),
         }
@@ -124,6 +122,8 @@ class LoginForm(forms.Form):
     )
 
     password = forms.CharField(
+        min_length=8,
+        label="Senha",
         widget=forms.PasswordInput(
             attrs={
                 "class": "bg-gray-700 mt-1 w-full border border-gray-600 rounded-[.25rem] px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition",
@@ -131,5 +131,11 @@ class LoginForm(forms.Form):
                 "id": "password-input",
             }
         ),
-        label="Senha",
     )
+
+class ContactForm(forms.Form):
+    subject = forms.CharField(max_length=100)
+    message = forms.CharField(widget=forms.Textarea)
+    sender = forms.EmailField(initial="foo@example.com")
+    cc_myself = forms.BooleanField(required=False)
+    user = forms.CharField()

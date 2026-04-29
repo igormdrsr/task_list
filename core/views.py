@@ -4,7 +4,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from .models import Task, TaskCategory, TaskList
-from .forms import LoginForm, TaskForm, RegisterForm
+from .forms import LoginForm, TaskForm, RegisterForm, ContactForm
 from .tasks import notify_create_task
 
 
@@ -18,6 +18,7 @@ class TaskListView(LoginRequiredMixin, View):
     def get(self, request):
         list_name = request.GET.get("list_name", "")
         task_title = request.GET.get("task_title", "")
+        # print(dir(request))
 
         tasks = (
             Task.objects.filter(task_list__user=request.user)
@@ -36,8 +37,10 @@ class TaskListView(LoginRequiredMixin, View):
 
 
 class CompleteTaskView(View):
-    def post(self, request, task_id):
-        task = get_object_or_404(Task, id=task_id, user=request.user)
+    def post(self, request, *arg, **kwargs):
+        task_id = kwargs.get("task_id")
+        print("task id:", task_id)
+        task = get_object_or_404(Task, id=task_id, task_list__user=request.user)
         task.is_done = True
         task.save()
         return redirect("task_list")
@@ -82,14 +85,14 @@ class RemoveTaskView(View):
 
 class UpdateTaskView(LoginRequiredMixin, View):
     def get(self, request, task_id):
-        task = get_object_or_404(Task, id=task_id, user=request.user)
+        task = get_object_or_404(Task, id=task_id, task_list__user=request.user)
         form = TaskForm(instance=task)
 
         context = {"form": form}
         return render(request, "update_task.html", context)
 
     def post(self, request, task_id):
-        task = get_object_or_404(Task, id=task_id, user=request.user)
+        task = get_object_or_404(Task, id=task_id, task_list__user=request.user)
         form = TaskForm(request.POST, instance=task)
 
         if form.is_valid():
@@ -148,3 +151,32 @@ class LogoutView(View):
     def post(self, request):
         logout(request)
         return redirect("login")
+
+
+class TestingForm(View):
+    def get(self, request):
+        initial_data = {
+            "subject": "Hi there!",
+            "message": "Hello, world!",
+            "sender": "foo123@example.com",
+            "cc_myself": True,
+            "user": request.user
+        }
+        form = ContactForm(initial=initial_data)
+        print(form.is_bound)
+        context = {"form": form}
+        return render(request, "testing_form.html", context)
+
+    def post(self, request):
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            print(form.cleaned_data)
+            # your_name = form.cleaned_data.get("your_name")
+            # email = form.cleaned_data.get("email")
+            # print("cleaned_data: ", your_name, email)
+            # print(form.cleaned_data)
+
+        # print(dir(form))
+        # print(form.cleaned_data)
+        context = {"form": form}
+        return render(request, "testing_form.html", context)

@@ -11,4 +11,5 @@ urlpatterns = [
     path("create", views.CreateTaskView.as_view(), name="create_task"),
     path("update/<int:task_id>/", views.UpdateTaskView.as_view(), name="update_task"),
     path("remove/<int:task_id>/", views.RemoveTaskView.as_view(), name="remove_task"),
+    path("testing-forms", views.TestingForm.as_view(), name="testing_form"),
 ]
